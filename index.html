@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Scandihouse — a little studio that makes apps with heart</title>
-<meta name="description" content="Scandihouse Limited is a small studio making warm, paid iOS apps. We make Clara, a friendly food & supplement label scanner, and Blockr, a kind screen-time app." />
+<meta name="description" content="Scandihouse Limited is a small studio making warm, paid iOS apps: Clara, a friendly food &amp; supplement label scanner; Blockr, a kind screen-time app; and TryItOnTattoo, an AI tattoo designer with photorealistic try-on." />
 <meta name="theme-color" content="#F5F1E7" />
 <link rel="icon" type="image/svg+xml" href="house-favicon.svg" />
 <link rel="apple-touch-icon" href="house-favicon.svg" />
@@ -268,7 +268,25 @@
   .app-icon svg { width: 62%; height: 62%; }
   .app-icon.tint-red   { background: var(--red-soft); }
   .app-icon.tint-green { background: var(--green-soft); }
+  .app-icon.tint-cream { background: var(--cream); }
   .app-row .app-icon { max-width: 84px; border-radius: 26%; }
+
+  /* Real app icons.
+     .padded — a transparent mark resting on the tinted tile, inset like the
+     old hand-drawn marks. .bleed — a finished App Store icon that carries its
+     own background, so it fills the tile edge-to-edge under the tile radius. */
+  .app-icon.padded { overflow: hidden; }
+  .app-icon.padded img { width: 74%; height: 74%; object-fit: contain; }
+  .app-icon.bleed {
+    background: none;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(58, 50, 40, 0.08);
+  }
+  .app-icon.bleed img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
 
   .app-flag {
     display: inline-block;
@@ -280,6 +298,7 @@
     margin-bottom: 12px;
   }
   .app-flag.calm { color: var(--green); background: var(--green-soft); }
+  .app-flag.art  { color: var(--blue);  background: var(--blue-soft); }
   .app-name { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 8px; }
   .app-lead .app-name { font-size: clamp(2rem, 4vw, 2.8rem); }
   .app-quote {
@@ -301,11 +320,28 @@
   .app-link .arrow { transition: transform 0.25s ease; }
   .app-link:hover .arrow { transform: translateX(4px); }
 
+  .app-link.ghost {
+    background: transparent; color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--cream-deep);
+  }
+  .app-link.ghost:hover { box-shadow: inset 0 0 0 2px var(--line), var(--shadow-lift); }
+  .app-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
   .app-row {
     display: flex; align-items: center; gap: 24px;
     flex-wrap: wrap;
   }
   .app-row .app-body { flex: 1; min-width: 240px; }
+
+  /* Blockr + TryItOnTattoo sit side by side under the Clara lead card. */
+  .app-duo { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  @media (min-width: 760px) { .app-duo { grid-template-columns: 1fr 1fr; } }
+  .app-duo .app-card { display: flex; flex-direction: column; }
+  .app-duo .app-icon { max-width: 84px; margin: 0 0 18px; border-radius: 24%; }
+  .app-duo .app-body { display: flex; flex-direction: column; flex: 1; }
+  .app-duo .app-flag { align-self: flex-start; }
+  .app-duo .app-desc { max-width: none; }
+  .app-duo .app-link { margin-top: auto; align-self: flex-start; }
 
   /* ---------------- OUR WAY ---------------- */
   .pillars {
@@ -362,7 +398,7 @@
   .foot-col a { color: var(--muted); font-weight: 600; transition: color 0.15s ease; }
   .foot-col a:hover { color: var(--ink); }
 
-  .app-legal { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+  .app-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; align-items: baseline; }
   .app-legal .nm { color: var(--ink); font-weight: 700; }
   .app-legal .lk { display: inline-flex; gap: 8px; font-size: 0.86rem; }
   .app-legal .lk .sep { color: var(--line); }
@@ -472,56 +508,71 @@
 
   <!-- APPS -->
   <section class="block tint" id="apps">
-    <h2 class="kicker display">Two apps, made with care.</h2>
+    <h2 class="kicker display">Three apps, made with care.</h2>
     <p class="kicker-sub">Each one paid, each one fussed-over. New ones arrive when they're ready — not before.</p>
 
     <div class="apps">
 
-      <!-- Clara — flagship lead -->
-      <a class="app-card app-lead reveal" href="https://clarascan.app" aria-label="Clara — open clarascan.app">
-        <div class="app-icon tint-red" aria-hidden="true">
-          <svg viewBox="0 0 80 80">
-            <path d="M22 18 L 32 6 L 38 18 L 44 6 L 50 18 L 58 10 Q 50 24 40 22 Q 30 24 22 18 Z" fill="#679D48"/>
-            <path d="M40 18 C 15 18, 10 38, 18 56 C 26 70, 34 74, 40 74 C 46 74, 54 70, 62 56 C 70 38, 65 18, 40 18 Z" fill="#D93C47"/>
-            <ellipse cx="28" cy="40" rx="2" ry="3.2" fill="#F9C95B" transform="rotate(-18 28 40)"/>
-            <ellipse cx="52" cy="42" rx="2" ry="3.2" fill="#F9C95B" transform="rotate(18 52 42)"/>
-            <ellipse cx="40" cy="52" rx="2" ry="3.2" fill="#F9C95B"/>
-            <ellipse cx="30" cy="58" rx="2" ry="3.2" fill="#F9C95B" transform="rotate(-12 30 58)"/>
-            <ellipse cx="50" cy="58" rx="2" ry="3.2" fill="#F9C95B" transform="rotate(12 50 58)"/>
-          </svg>
+      <!-- Clara — flagship lead. Two destinations, so the card itself is not a link. -->
+      <div class="app-card app-lead reveal">
+        <div class="app-icon tint-cream padded">
+          <img src="icons/clara-mascot.png" width="512" height="512"
+               alt="Clara app icon — a smiling red strawberry" />
         </div>
         <div class="app-body">
           <span class="app-flag">Flagship</span>
           <h3 class="app-name display">Clara</h3>
           <p class="app-quote">“I read the label so you don't have to.”</p>
           <p class="app-desc">
-            A friendly food &amp; supplement label scanner. Snap a photo and Clara
-            gives you the honest verdict — no chemistry degree needed.
+            Snap any food or supplement label. Clara reads every ingredient and
+            tells you what's really inside — in plain words, no chemistry degree needed.
           </p>
-          <span class="app-link">Visit clarascan.app <span class="arrow" aria-hidden="true">→</span></span>
+          <div class="app-actions">
+            <a class="app-link" href="https://apps.apple.com/app/id6788532185">
+              Download on the App Store <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="app-link ghost" href="https://clarascan.app">Learn more</a>
+          </div>
         </div>
-      </a>
+      </div>
 
-      <!-- Blockr -->
-      <a class="app-card reveal" data-delay="1" href="https://apps.apple.com/app/id6764129473" aria-label="Blockr — open on the App Store">
-        <div class="app-row">
-          <div class="app-icon tint-green" aria-hidden="true">
-            <svg viewBox="0 0 80 80">
-              <rect x="16" y="12" width="48" height="56" rx="15" fill="#679D48"/>
-              <path d="M30 40 l7 7 l14 -16" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      <div class="app-duo">
+
+        <!-- Blockr -->
+        <a class="app-card reveal" data-delay="1" href="https://apps.apple.com/app/id6764129473" aria-label="Blockr — open on the App Store">
+          <div class="app-icon bleed">
+            <img src="icons/blockr-icon.jpg" width="512" height="512"
+                 alt="Blockr app icon — a teal ring on a deep navy background" />
           </div>
           <div class="app-body">
             <span class="app-flag calm">Focus</span>
             <h3 class="app-name display">Blockr</h3>
             <p class="app-desc">
-              A kind, firm screen-time app that clears the distractions so your
-              phone gives your attention back. Gentle by default, serious when it counts.
+              Stop scrolling, start living. Block the apps that pull you in and
+              take your attention back — a firm, friendly hand for your screen time.
             </p>
-            <span class="app-link">Get Blockr on the App Store <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="app-link">App Store <span class="arrow" aria-hidden="true">→</span></span>
           </div>
-        </div>
-      </a>
+        </a>
+
+        <!-- TryItOnTattoo -->
+        <a class="app-card reveal" data-delay="2" href="https://apps.apple.com/app/id6765856381" aria-label="TryItOnTattoo — open on the App Store">
+          <div class="app-icon bleed">
+            <img src="icons/tryitontattoo-icon.png" width="512" height="512"
+                 alt="TryItOnTattoo app icon — a mandala tattoo inked on a hand, with a tattoo machine above it" />
+          </div>
+          <div class="app-body">
+            <span class="app-flag art">Graphics &amp; Design</span>
+            <h3 class="app-name display">TryItOnTattoo</h3>
+            <p class="app-desc">
+              Design a tattoo with AI, then see it as real ink on your own skin —
+              photorealistic, exactly where you want it. Try a hundred ideas before the needle.
+            </p>
+            <span class="app-link">App Store <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+      </div>
 
     </div>
   </section>
@@ -586,7 +637,13 @@
         <li class="app-legal">
           <span class="nm">Blockr</span>
           <span class="lk">
-            <a href="https://apps.apple.com/app/id6764129473">App&nbsp;Store</a><span class="sep">·</span><a href="https://blockr.online/privacy.html">Privacy</a>
+            <a href="https://blockr.online/privacy.html">Privacy</a><span class="sep">·</span><a href="https://blockr.online/terms.html">Terms</a>
+          </span>
+        </li>
+        <li class="app-legal">
+          <span class="nm">TryItOnTattoo</span>
+          <span class="lk">
+            <a href="https://www.tryitontattoo.com/privacy">Privacy</a><span class="sep">·</span><a href="https://www.tryitontattoo.com/terms">Terms</a>
           </span>
         </li>
       </ul>
