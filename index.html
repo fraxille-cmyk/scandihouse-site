@@ -341,7 +341,7 @@
   .app-duo .app-body { display: flex; flex-direction: column; flex: 1; }
   .app-duo .app-flag { align-self: flex-start; }
   .app-duo .app-desc { max-width: none; }
-  .app-duo .app-link { margin-top: auto; align-self: flex-start; }
+  .app-duo .app-actions { margin-top: auto; }
 
   /* ---------------- OUR WAY ---------------- */
   .pillars {
@@ -538,8 +538,8 @@
 
       <div class="app-duo">
 
-        <!-- Blockr -->
-        <a class="app-card reveal" data-delay="1" href="https://apps.apple.com/app/id6764129473" aria-label="Blockr — open on the App Store">
+        <!-- Blockr — two destinations, so the card itself is not a link. -->
+        <div class="app-card reveal" data-delay="1">
           <div class="app-icon bleed">
             <img src="icons/blockr-icon.jpg" width="512" height="512"
                  alt="Blockr app icon — a teal ring on a deep navy background" />
@@ -551,12 +551,17 @@
               Stop scrolling, start living. Block the apps that pull you in and
               take your attention back — a firm, friendly hand for your screen time.
             </p>
-            <span class="app-link">App Store <span class="arrow" aria-hidden="true">→</span></span>
+            <div class="app-actions">
+              <a class="app-link" href="https://apps.apple.com/app/id6764129473">
+                App Store <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="app-link ghost" href="https://blockr.online">Learn more</a>
+            </div>
           </div>
-        </a>
+        </div>
 
-        <!-- TryItOnTattoo -->
-        <a class="app-card reveal" data-delay="2" href="https://apps.apple.com/app/id6765856381" aria-label="TryItOnTattoo — open on the App Store">
+        <!-- TryItOnTattoo — two destinations, so the card itself is not a link. -->
+        <div class="app-card reveal" data-delay="2">
           <div class="app-icon bleed">
             <img src="icons/tryitontattoo-icon.png" width="512" height="512"
                  alt="TryItOnTattoo app icon — a mandala tattoo inked on a hand, with a tattoo machine above it" />
@@ -568,9 +573,14 @@
               Design a tattoo with AI, then see it as real ink on your own skin —
               photorealistic, exactly where you want it. Try a hundred ideas before the needle.
             </p>
-            <span class="app-link">App Store <span class="arrow" aria-hidden="true">→</span></span>
+            <div class="app-actions">
+              <a class="app-link" href="https://apps.apple.com/app/id6765856381">
+                App Store <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="app-link ghost" href="https://www.tryitontattoo.com">Learn more</a>
+            </div>
           </div>
-        </a>
+        </div>
 
       </div>
 
